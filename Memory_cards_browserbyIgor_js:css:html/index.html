@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Memory Cards by Igor</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body data-theme="orange">
+  <div class="bg"></div>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__logo">
+        <img 
+            src="assets/img/icon.png" 
+            alt="Jupiter Logo"
+            class="brand__logo"
+        />
+      </div>
+      <div class="brand__meta">
+        <h1>Memory Cards</h1>
+        <p>by Igor</p>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <div class="field">
+        <label for="difficulty">Schwierigkeit</label>
+        <select id="difficulty">
+          <option value="easy">Einfach (4×3)</option>
+          <option value="normal" selected>Normal (4×4)</option>
+          <option value="hard">Schwer (6×4)</option>
+          <option value="extreme">Extrem (6×6)</option>
+        </select>
+      </div>
+
+      <button id="btnNew" class="btn btn--primary">
+        <span class="btn__text">Neue Runde</span>
+        <span class="btn__shine"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel">
+      <div class="panel__block panel__stats">
+        <div class="stat">
+          <span class="stat__label">Zeit</span>
+          <span class="stat__value" id="time">00:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Züge</span>
+          <span class="stat__value" id="moves">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Combo</span>
+          <span class="stat__value" id="combo">x1</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Punkte</span>
+          <span class="stat__value" id="score">0</span>
+        </div>
+      </div>
+
+      <div class="panel__block panel__toggles">
+        <label class="toggle">
+          <input id="sound" type="checkbox" checked />
+          <span class="toggle__ui"></span>
+          <span class="toggle__text">Sound</span>
+        </label>
+
+        <label class="toggle">
+          <input id="hint" type="checkbox" />
+          <span class="toggle__ui"></span>
+          <span class="toggle__text">Hinweis (1×)</span>
+        </label>
+      </div>
+
+      <div class="panel__block">
+        <h3 class="h3">Bestwert</h3>
+        <p class="muted" id="best">—</p>
+      </div>
+
+      <div class="panel__block">
+        <h3 class="h3">Regeln</h3>
+        <ul class="rules">
+          <li>Du deckst pro Zug 2 Karten auf.</li>
+          <li>Ein Paar bleibt offen.</li>
+          <li>Mehr Treffer in Folge = höhere Combo.</li>
+          <li>Schneller + weniger Züge = mehr Punkte.</li>
+        </ul>
+      </div>
+
+      <div class="panel__block tip">
+        <h3 class="h3">Bilder-Guide</h3>
+        <p class="muted">
+          Du kannst deine eigenen Bilder benutzen. Lege sie in
+          <code>assets/img/</code> ab und trage die Dateinamen in <b>script.js</b>
+          im Bereich <b>CARD_LIBRARY</b> ein.
+        </p>
+        <p class="muted">
+          Beispiel: <code>assets/img/fox.png</code>, <code>assets/img/car.jpg</code> usw.
+        </p>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="stage__top">
+        <div class="badge" id="badge">Bereit.</div>
+
+        <button id="btnReveal" class="btn btn--ghost">
+          <span class="btn__text">Kurz zeigen</span>
+          <span class="btn__shine"></span>
+        </button>
+
+        <button id="btnPause" class="btn btn--ghost">
+          <span class="btn__text" id="pauseText">Pause</span>
+          <span class="btn__shine"></span>
+        </button>
+      </div>
+
+      <div id="loader" class="loader">
+        <div class="loader__ring"></div>
+        <div class="loader__text">Loading…</div>
+      </div>
+
+      <div id="pauseOverlay" class="pauseOverlay" aria-hidden="true">
+        <div class="pauseCard">
+          <div class="pauseTitle">PAUSED</div>
+          <div class="pauseSub">Press “Continue” to play</div>
+        </div>
+      </div>
+
+
+      <div id="board" class="board" aria-label="Memory Board"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal__card">
+      <div class="modal__top">
+        <h2>Gewonnen! 🎉</h2>
+        <button id="btnClose" class="iconBtn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="muted" id="resultText"></p>
+
+      <div class="modal__actions">
+        <button id="btnAgain" class="btn">
+          <span class="btn__text">Nochmal</span>
+          <span class="btn__shine"></span>
+        </button>
+        <button id="btnCopy" class="btn btn--primary">
+          <span class="btn__text">Ergebnis kopieren</span>
+          <span class="btn__shine"></span>
+        </button>
+      </div>
+
+      <p class="muted small">
+        Tipp: Wenn du willst, kannst du im Browser automatisch übersetzen (Chrome → Rechtsklick → „Übersetzen…“).
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
